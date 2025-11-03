@@ -15,6 +15,12 @@ secrets/
 .claude/
 .prd/
 
+# Old script files (kept for reference)
+clean-transcript.py
+commands.md
+process-youtube-transcript.sh
+setup-transcript-processor.sh
+
 # ==========================================
 # PYTHON
 # ==========================================
