@@ -149,7 +149,7 @@ Provide a brief 2-3 sentence summary of what this content is about and its main 
         """
         existing_tags_str = ", ".join(sorted(existing_tags)) if existing_tags else "None yet"
 
-        prompt = f"""Assign the SINGLE MOST RELEVANT tag to this transcript. If absolutely necessary, you may add a second tag.
+        prompt = f"""Assign 1-2 relevant tags to this transcript.
 
 Video Title: {title}
 
@@ -161,17 +161,17 @@ Text Sample:
 EXISTING TAGS: {existing_tags_str}
 
 CRITICAL RULES:
-1. Pick ONE tag from existing tags that best describes this content
-2. Only add a second tag if the first tag alone would be misleading or incomplete
-3. NEVER use more than {max_tags} tags
-4. ALWAYS try to use existing tags first
-5. Only create a new tag if NONE of the existing tags remotely fit AND it's absolutely necessary
-6. New tags must be concise (1-3 words, use hyphens for multi-word tags, Title-Case)
+1. ALWAYS try to use existing tags first - reuse them whenever possible
+2. Create up to {max_tags} NEW single-word tags if needed (prefer 2 separate tags over 1 compound tag)
+3. Each tag should be ONE WORD only (e.g., "AI", "Design", "Marketing")
+4. Only use hyphens for inseparable compound concepts (e.g., "Content-Creation", "Machine-Learning")
+5. For topics like "AI Design", create TWO tags: ["AI", "Design"], NOT ["AI-Design"]
+6. Use Title-Case (e.g., "AI", "Marketing", "Design", "Tutorial")
 
 Respond with ONLY a JSON array with 1 or 2 tags, nothing else.
-Example: ["AI"] or ["AI", "Marketing"]"""
+Example: ["AI", "Design"] or ["Marketing"] or ["Tutorial", "Python"]"""
 
-        system_message = "You are a minimalist tagging system. Use ONE existing tag unless absolutely necessary to add a second. Only output valid JSON."
+        system_message = "You are a precise tagging system. Prefer single-word tags. Create 2 separate tags when content spans 2 distinct topics. Only output valid JSON."
 
         response = self.call(prompt, system_message)
 
