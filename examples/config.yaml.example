@@ -1,0 +1,51 @@
+# transcript-kit Configuration File
+# Copy this to ~/.config/transcript-kit/config.yaml and customize
+
+# AI Provider Settings
+ai:
+  # Your OpenRouter API key
+  # Get one at: https://openrouter.ai/keys
+  # You can use environment variable substitution: ${VAR_NAME}
+  api_key: ${OPENROUTER_API_KEY}
+
+  # AI model to use for processing
+  # Popular options:
+  #   - openai/gpt-oss-20b (fast, good quality)
+  #   - openai/gpt-4o-mini (higher quality, more expensive)
+  #   - anthropic/claude-3-haiku (fast Claude model)
+  model: openai/gpt-oss-20b
+
+  # Processing parameters
+  chunk_size: 8000           # Words per API call (larger = fewer calls but more tokens)
+  context_window: 131000     # Model's context window size in tokens
+  max_retries: 3             # Max retry attempts on API errors
+  retry_delay: 2             # Seconds between retries
+
+# Storage Settings
+storage:
+  # Where to store transcripts
+  # Default: ~/Documents/transcript-kit (platform-aware)
+  data_dir: ~/Documents/transcript-kit
+
+  # Subdirectory for raw .srt files
+  raw_subdir: raw
+
+  # Tags database filename
+  tags_database: tags-database.txt
+
+# Tag Settings
+tags:
+  # Starter tags (leave empty to build from scratch)
+  # Example: [AI, Marketing, Developing, Content-Creation, Business]
+  starter_tags: []
+
+  # Maximum tags per transcript
+  max_tags: 2
+
+# Processing Options
+processing:
+  # Analyze context before processing (recommended)
+  analyze_context: true
+
+  # Automatically assign tags
+  auto_tag: true
