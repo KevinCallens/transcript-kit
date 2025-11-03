@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "transcript-kit"
-version = "0.1.0"
+version = "0.1.1"
 description = "AI-powered YouTube transcript processor"
 readme = "README.md"
 authors = [{name = "Kevin Callens"}]
@@ -29,9 +29,11 @@ classifiers = [
 
 dependencies = [
     "requests>=2.28.0",
+    "urllib3>=1.26.0,<2.0.0",  # Pin to v1.x to avoid LibreSSL warning on macOS
     "click>=8.0.0",
     "pyyaml>=6.0",
     "platformdirs>=3.0.0",
+    "yt-dlp>=2023.0.0",  # YouTube subtitle downloader
 ]
 
 [project.optional-dependencies]

@@ -25,7 +25,7 @@
 ### Installation
 
 ```bash
-pip install transcript-kit
+pip3 install transcript-kit
 ```
 
 Or using pipx (recommended):
@@ -33,6 +33,8 @@ Or using pipx (recommended):
 ```bash
 pipx install transcript-kit
 ```
+
+**That's it!** All dependencies (including yt-dlp) install automatically.
 
 ### Setup
 
@@ -58,27 +60,10 @@ That's it! Your cleaned transcript will be saved to `~/Documents/transcript-kit/
 
 ---
 
-## Installation Requirements
-
-### Required
+## Requirements
 
 - **Python 3.8+**
-- **yt-dlp** for downloading subtitles:
-  ```bash
-  # macOS
-  brew install yt-dlp
-
-  # Linux/Windows
-  pip install yt-dlp
-  ```
-
-### Python Dependencies
-
-Automatically installed with transcript-kit:
-- `requests` - API communication
-- `click` - CLI framework
-- `pyyaml` - Configuration files
-- `platformdirs` - Cross-platform paths
+- All other dependencies install automatically with `pip3 install transcript-kit`
 
 ---
 
@@ -242,13 +227,11 @@ tags:
 
 ### "yt-dlp not found"
 
-Install yt-dlp:
-```bash
-# macOS
-brew install yt-dlp
+This shouldn't happen since yt-dlp is automatically installed with transcript-kit.
 
-# Linux/Windows
-pip install yt-dlp
+If you see this error, try reinstalling:
+```bash
+pip3 install --force-reinstall transcript-kit
 ```
 
 ### "API key not configured"
@@ -309,7 +292,7 @@ Safe to commit:
 ```bash
 git clone https://github.com/kevincallens/transcript-kit.git
 cd transcript-kit
-pip install -e ".[dev]"
+pip3 install -e ".[dev]"
 ```
 
 ### Running Tests
